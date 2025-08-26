@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>React Signup/Login with Landing Pages</title>
+  <!-- React & Babel CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-router-dom@6/umd/react-router-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    nav { background: #333; color: white; padding: 10px; display: flex; gap: 15px; }
+    nav a { color: white; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .container { padding: 20px; }
+    input, button { padding: 8px; margin: 5px 0; width: 100%; }
+    button { cursor: pointer; background: #007BFF; color: white; border: none; }
+    button:hover { background: #0056b3; }
+    .form-box { max-width: 300px; margin: auto; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+    const { BrowserRouter, Routes, Route, Link } = ReactRouterDOM;
+
+    function Signup() {
+      const [formData, setFormData] = React.useState({ name: "", email: "", password: "" });
+
+      const handleChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        alert("Signup Successful for " + formData.name);
+      };
+
+      return (
+        <div className="container">
+          <h2>Signup</h2>
+          <form onSubmit={handleSubmit} className="form-box">
+            <input type="text" name="name" placeholder="Name" onChange={handleChange}/>
+            <input type="email" name="email" placeholder="Email" onChange={handleChange}/>
+            <input type="password" name="password" placeholder="Password" onChange={handleChange}/>
+            <button type="submit">Signup</button>
+          </form>
+        </div>
+      );
+    }
+
+    function Login() {
+      const [formData, setFormData] = React.useState({ email: "", password: "" });
+
+      const handleChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        alert("Login Successful for " + formData.email);
+      };
+
+      return (
+        <div className="container">
+          <h2>Login</h2>
+          <form onSubmit={handleSubmit} className="form-box">
+            <input type="email" name="email" placeholder="Email" onChange={handleChange}/>
+            <input type="password" name="password" placeholder="Password" onChange={handleChange}/>
+            <button type="submit">Login</button>
+          </form>
+        </div>
+      );
+    }
+
+    function LandingPage1() {
+      return (
+        <div className="container">
+          <h1>Landing Page 1</h1>
+          <p>Welcome to the first landing page of our project! 🚀</p>
+          <p>This can be used as an introduction or overview page.</p>
+        </div>
+      );
+    }
+
+    function LandingPage2() {
+      return (
+        <div className="container">
+          <h1>Landing Page 2</h1>
+          <p>This is the second landing page, perfect for features or about section.</p>
+        </div>
+      );
+    }
+
+    function App() {
+      return (
+        <BrowserRouter>
+          <nav>
+            <Link to="/">Signup</Link>
+            <Link to="/login">Login</Link>
+            <Link to="/landing1">Landing 1</Link>
+            <Link to="/landing2">Landing 2</Link>
+          </nav>
+
+          <Routes>
+            <Route path="/" element={<Signup />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/landing1" element={<LandingPage1 />} />
+            <Route path="/landing2" element={<LandingPage2 />} />
+          </Routes>
+        </BrowserRouter>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
